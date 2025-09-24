@@ -8,37 +8,27 @@ const header = document.getElementById("header");
 
 let sidebarOpen = true;
 
-const closeSidebar = () => {
+const toggleSidebar = () => {
   sidebarOpen = !sidebarOpen;
-  closeIcon.classList.add("hidden");
-  menuIcon.classList.remove("hidden");
-  sidebar.classList.add("w-16");
-  sidebar.classList.remove("w-64");
-  sidebar.classList.remove("p-6");
-  sidebar.classList.add("p-3");
-  logo.classList.add("hidden");
-  anchor.forEach((a) => a.classList.add("justify-center"));
-  anchor.forEach((a) => a.classList.remove("gap-2"));
-  links.forEach((link) => link.classList.add("hidden"));
-  header.classList.remove("justify-between");
-  header.classList.add("justify-center");
+
+  sidebar.classList.toggle("w-64", sidebarOpen);
+  sidebar.classList.toggle("w-16", !sidebarOpen);
+  sidebar.classList.toggle("p-6", sidebarOpen);
+  sidebar.classList.toggle("p-3", !sidebarOpen);
+
+  closeIcon.classList.toggle("hidden", !sidebarOpen);
+  menuIcon.classList.toggle("hidden", sidebarOpen);
+
+  logo.classList.toggle("hidden", !sidebarOpen);
+
+  anchor.forEach((a) => a.classList.toggle("justify-center"), !sidebarOpen);
+  anchor.forEach((a) => a.classList.toggle("gap-2"), !sidebarOpen);
+
+  links.forEach((link) => link.classList.toggle("hidden"), !sidebarOpen);
+
+  header.classList.toggle("justify-between", sidebarOpen);
+  header.classList.toggle("justify-center", !sidebarOpen);
 };
 
-const openSidebar = () => {
-  sidebarOpen = !sidebarOpen;
-  closeIcon.classList.remove("hidden");
-  menuIcon.classList.add("hidden");
-  sidebar.classList.remove("w-16");
-  sidebar.classList.add("w-64");
-  sidebar.classList.add("p-6");
-  sidebar.classList.remove("p-3");
-  logo.classList.remove("hidden");
-  anchor.forEach((a) => a.classList.remove("justify-center"));
-  anchor.forEach((a) => a.classList.add("gap-2"));
-  links.forEach((link) => link.classList.remove("hidden"));
-  header.classList.add("justify-between");
-  header.classList.remove("justify-center");
-};
-
-closeIcon.addEventListener("click", closeSidebar);
-menuIcon.addEventListener("click", openSidebar);
+closeIcon.addEventListener("click", toggleSidebar);
+menuIcon.addEventListener("click", toggleSidebar);
