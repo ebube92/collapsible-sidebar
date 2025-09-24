@@ -16,11 +16,11 @@
   <body class="font-family">
     <main>
       <aside
-        class="w-64 h-screen p-6 shadow-xl fixed left-0 top-0 bg-white"
+        class="w-64 h-screen p-6 shadow-xl fixed left-0 top-0 bg-white transition-all duration-300"
         id="sidebar"
       >
-        <div class="flex items-center justify-between mb-8">
-          <h2 class="text-2xl font-bold mb-4" id="Logo">Logo.</h2>
+        <div class="flex items-center justify-between mb-8" id="header">
+          <h2 class="text-2xl font-bold mb-4" id="logo">Logo.</h2>
           <div>
             <img
               src="public/menu.svg"
@@ -38,51 +38,43 @@
         </div>
 
         <ul class="space-y-1">
-          <li
-            class="flex items-center space-x-2 hover:bg-gray-200 p-2 cursor-pointer rounded-lg"
-          >
-            <div class="flex items-center justify-center">
+          <li class="list-item">
+            <a href="#" class="text-black flex items-center gap-2">
               <img src="public/home.svg" alt="home-icon" class="w-8 h-8" />
-            </div>
-            <a href="#" class="text-black inline-flex items-center">Home</a>
+              <span>Home</span>
+            </a>
           </li>
 
-          <li
-            class="flex items-center space-x-2 hover:bg-gray-200 p-2 cursor-pointer rounded-lg"
-          >
-            <div class="flex items-center">
+          <li class="list-item">
+            <a href="#" class="text-black flex items-center gap-2">
               <img src="public/about.svg" alt="about-icon" class="w-8 h-8" />
-            </div>
-            <a href="#" class="text-black inline-flex items-center">About</a>
+              <span>About</span></a
+            >
           </li>
 
-          <li
-            class="flex items-center space-x-2 hover:bg-gray-200 p-2 cursor-pointer rounded-lg"
-          >
-            <div class="flex items-center">
+          <li class="list-item">
+            <a href="#" class="text-black flex items-center gap-2">
               <img
                 src="public/services.svg"
                 alt="services-icon"
                 class="w-8 h-8"
               />
-            </div>
-            <a href="#" class="text-black inline-flex items-center">Services</a>
+              <span>Services</span>
+            </a>
           </li>
 
-          <li
-            class="flex items-center space-x-2 hover:bg-gray-200 p-2 cursor-pointer rounded-lg"
-          >
-            <div class="flex items-center">
+          <li class="list-item">
+            <a href="#" class="text-black flex items-center gap-2">
               <img
                 src="public/contact.svg"
                 alt="contact-icon"
                 class="w-8 h-8"
-              />
-            </div>
-            <a href="#" class="text-black inline-flex items-center">Contact</a>
+              /><span>Contact</span>
+            </a>
           </li>
         </ul>
       </aside>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>
